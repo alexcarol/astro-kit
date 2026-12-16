@@ -28,3 +28,7 @@ Create a GitHub Release with a `<package>@<version>` tag (e.g. `astro-llms-txt@0
 - No build step needed - `.mjs` files publish directly
 - No `package-lock.json` committed (library repo)
 - Package keywords must include `astro-integration` and `withastro` for Astro integration directory discovery
+
+## Working on changes
+
+- Don't skip a needed change to a file just because another open PR (e.g. a Renovate PR) also touches it and might conflict. Make the change; conflicts get resolved at merge time.
