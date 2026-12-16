@@ -23,7 +23,7 @@ Create a GitHub Release with a `<package>@<version>` tag (e.g. `astro-llms-txt@0
 ## Conventions
 
 - ESM only (`"type": "module"` everywhere)
-- Node >= 22 (CI tests on 22, 24, 25)
+- Node >= 22 (CI tests on 22, 24, 26)
 - Tests with vitest
 - No build step needed - `.mjs` files publish directly
 - No `package-lock.json` committed (library repo)
