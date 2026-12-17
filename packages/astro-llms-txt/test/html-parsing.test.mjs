@@ -171,3 +171,40 @@ describe('implied end tags', () => {
     expect(result.content).toBe('## Sub\n\n### Nested\n\nx');
   });
 });
+
+describe('tables', () => {
+  // Turndown core has no table support, so each cell becomes its own paragraph.
+  // These tests are about not losing text; change the expected strings if table
+  // conversion is added.
+
+  it('keeps the text of a Markdown-rendered table', async () => {
+    const result = await extract(page({
+      main: '<table><thead><tr><th>Name</th><th>Value</th></tr></thead>'
+        + '<tbody><tr><td>a</td><td>1</td></tr></tbody></table><p>after</p>',
+    }));
+    expect(result.content).toBe('Name\n\nValue\n\na\n\n1\n\nafter');
+  });
+
+  // node-html-parser 7 returned no content at all for the whole <main> when a
+  // table left out these end tags; 9 keeps every cell and the text around it.
+  it('keeps the whole page when a table omits </td> and </tr>', async () => {
+    const result = await extract(page({
+      main: '<p>before</p><table><tr><td>a<td>b<tr><td>c<td>d</table><p>after</p>',
+    }));
+    expect(result.content).toBe('before\n\na\n\nb\n\nc\n\nd\n\nafter');
+  });
+
+  it('keeps the whole page when a table omits </tr>', async () => {
+    const result = await extract(page({
+      main: '<p>before</p><table><tr><td>a</td><td>b</td><tr><td>c</td><td>d</td></table><p>after</p>',
+    }));
+    expect(result.content).toBe('before\n\na\n\nb\n\nc\n\nd\n\nafter');
+  });
+
+  it('keeps the whole page when a table omits </tr> and </thead>', async () => {
+    const result = await extract(page({
+      main: '<p>before</p><table><thead><tr><th>H</th><tbody><tr><td>x</td></tr></table><p>after</p>',
+    }));
+    expect(result.content).toBe('before\n\nH\n\nx\n\nafter');
+  });
+});
